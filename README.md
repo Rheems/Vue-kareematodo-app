@@ -23,13 +23,13 @@ https://kareema-todo-vue.vercel.app
 - Responsive Design
 - Protected Routes
 
-## 📦 Installation
+## Installation
 
 ```bash
 npm install
-```
 
-## 🔧 Run Locally
+
+## Run Locally
 
 ```bash
 npm run dev
@@ -44,8 +44,10 @@ npm run build
 ## 🔄 Conversion Journey
 JavaScript → TypeScript → Vue.js
 
-This project was originally built in JavaScript, converted to TypeScript, and finally converted to Vue.js — all as part of AltSchool Africa Frontend Engineering Third Semester assessments.
+This project was originally built in JavaScript, converted to TypeScript, and finally converted to Vue.js  all as part of AltSchool Africa Frontend Engineering Third Semester assessments.
 
-## 👩‍💻 Author
+i had to start Vue.js afresh so i get a better understanding because from the other method, got stuck on the way
+
+Author
 Kareemah Ahmad Yusuf
-AltSchool Africa — Frontend Engineering Karatu 2025
+AltSchool Africa: Frontend Engineering Karatu 2025
