@@ -20,6 +20,13 @@ const router = createRouter({
       name: 'signup',
       component: () => import('../views/SignupView.vue'),
     },
+    {
+      path: "/profile",
+  name: "profile",
+  component: () => import("../views/ProfileView.vue"),
+  meta: { requiresAuth: true },
+
+    },
   ],
 })
 

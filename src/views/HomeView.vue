@@ -1,6 +1,29 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 py-8">
     <div class="max-w-6xl mx-auto px-4">
+
+      <!-- Hero Section -->
+      <div class="bg-gradient-to-r from-amber-700 to-amber-900 rounded-2xl p-8 mb-8 text-white shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-bold mb-2">
+              Welcome back, {{ auth.user?.name?.split(' ')[0] }}! 👋
+            </h2>
+            <p class="text-amber-200 text-lg">
+              You have
+              <span class="font-bold text-white">
+                {{ filteredTodos.filter(t => !t.completed).length }}
+              </span>
+              pending tasks today
+            </p>
+          </div>
+          <div class="bg-white/20 rounded-2xl p-6 text-center">
+            <p class="text-4xl font-bold">{{ filteredTodos.length }}</p>
+            <p class="text-amber-200 text-sm mt-1">Total Tasks</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Header -->
       <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -45,27 +68,17 @@
 
       <!-- Stats -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div
-          class="bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl p-6 text-white shadow-lg"
-        >
+        <div class="bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl p-6 text-white shadow-lg">
           <p class="text-amber-100 text-sm font-medium">Total Tasks</p>
           <p class="text-3xl font-bold mt-1">{{ filteredTodos.length }}</p>
         </div>
-        <div
-          class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-lg"
-        >
+        <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white shadow-lg">
           <p class="text-green-100 text-sm font-medium">Completed</p>
-          <p class="text-3xl font-bold mt-1">
-            {{ filteredTodos.filter((t) => t.completed).length }}
-          </p>
+          <p class="text-3xl font-bold mt-1">{{ filteredTodos.filter((t) => t.completed).length }}</p>
         </div>
-        <div
-          class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white shadow-lg"
-        >
+        <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white shadow-lg">
           <p class="text-orange-100 text-sm font-medium">Pending</p>
-          <p class="text-3xl font-bold mt-1">
-            {{ filteredTodos.filter((t) => !t.completed).length }}
-          </p>
+          <p class="text-3xl font-bold mt-1">{{ filteredTodos.filter((t) => !t.completed).length }}</p>
         </div>
       </div>
 
@@ -95,12 +108,12 @@
               <p v-if="todo.description" class="text-amber-700 mt-2">{{ todo.description }}</p>
             </div>
             <span
-              :class="
-                todo.completed ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'
-              "
+              :class="todo.completed
+                ? 'bg-green-100 text-green-700'
+                : 'bg-orange-100 text-orange-700'"
               class="px-4 py-1 rounded-full text-sm font-medium"
             >
-              {{ todo.completed ? 'Done' : 'Pending' }}
+              {{ todo.completed ? "Done" : "Pending" }}
             </span>
           </div>
           <div class="flex gap-3 mt-4 pt-4 border-t border-amber-100">
@@ -126,43 +139,35 @@
           <button
             @click="page > 1 && page--"
             :disabled="page <= 1"
-            :class="
-              page <= 1
-                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-gradient-to-r from-amber-700 to-amber-900 text-white hover:from-amber-800 hover:to-amber-950'
-            "
+            :class="page <= 1
+              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              : 'bg-gradient-to-r from-amber-700 to-amber-900 text-white hover:from-amber-800 hover:to-amber-950'"
             class="px-6 py-3 rounded-lg font-semibold transition"
           >
             ← Previous
           </button>
 
-          <div
-            class="px-6 py-3 bg-gradient-to-r from-amber-700 to-amber-900 text-white rounded-lg font-bold"
-          >
+          <div class="px-6 py-3 bg-gradient-to-r from-amber-700 to-amber-900 text-white rounded-lg font-bold">
             Page {{ page }} of {{ totalPages }}
           </div>
 
           <button
             @click="page < totalPages && page++"
             :disabled="page >= totalPages"
-            :class="
-              page >= totalPages
-                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-gradient-to-r from-amber-700 to-amber-900 text-white hover:from-amber-800 hover:to-amber-950'
-            "
+            :class="page >= totalPages
+              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+              : 'bg-gradient-to-r from-amber-700 to-amber-900 text-white hover:from-amber-800 hover:to-amber-950'"
             class="px-6 py-3 rounded-lg font-semibold transition"
           >
             Next →
           </button>
         </div>
       </div>
+
     </div>
 
     <!-- Create Modal -->
-    <div
-      v-if="isCreateModalOpen"
-      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-    >
+    <div v-if="isCreateModalOpen" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
         <h3 class="text-xl font-bold text-amber-900 mb-4">Create New Todo</h3>
         <div class="space-y-4">
@@ -205,10 +210,7 @@
     </div>
 
     <!-- Edit Modal -->
-    <div
-      v-if="isEditModalOpen"
-      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-    >
+    <div v-if="isEditModalOpen" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
         <h3 class="text-xl font-bold text-amber-900 mb-4">Edit Todo</h3>
         <div class="space-y-4">
@@ -251,15 +253,11 @@
     </div>
 
     <!-- Delete Modal -->
-    <div
-      v-if="isDeleteModalOpen"
-      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-    >
+    <div v-if="isDeleteModalOpen" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
         <h3 class="text-xl font-bold text-red-700 mb-4">Delete Todo</h3>
         <p class="text-gray-700 mb-6">
-          Are you sure you want to delete <strong>{{ selectedTodo?.title }}</strong
-          >?
+          Are you sure you want to delete <strong>{{ selectedTodo?.title }}</strong>?
         </p>
         <div class="flex gap-3">
           <button
@@ -277,113 +275,117 @@
         </div>
       </div>
     </div>
+
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
-import { todoAPI } from '../utils/api'
-import { useAuthStore } from '../stores/auth'
-import type { Todo } from '../types'
+import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/vue-query";
+import { todoAPI } from "../utils/api";
+import { useAuthStore } from "../stores/auth";
+import type { Todo } from "../types";
 
-const router = useRouter()
-const auth = useAuthStore()
-const queryClient = useQueryClient()
+const router = useRouter();
+const auth = useAuthStore();
+const queryClient = useQueryClient();
 
-const page = ref(1)
-const search = ref('')
-const filter = ref('all')
-const isCreateModalOpen = ref(false)
-const isEditModalOpen = ref(false)
-const isDeleteModalOpen = ref(false)
-const selectedTodo = ref<Todo | null>(null)
+const page = ref(1);
+const search = ref("");
+const filter = ref("all");
+const isCreateModalOpen = ref(false);
+const isEditModalOpen = ref(false);
+const isDeleteModalOpen = ref(false);
+const selectedTodo = ref<Todo | null>(null);
 const form = ref({
-  title: '',
-  description: '',
-  priority: 'MEDIUM',
+  title: "",
+  description: "",
+  priority: "MEDIUM",
   completed: false,
-})
+});
 
 const { data, isLoading } = useQuery({
-  queryKey: ['todos', page],
+  queryKey: ["todos", page],
   queryFn: () => todoAPI.getTodos(page.value, 10),
-})
+});
 
-const totalPages = computed(() => data.value?.meta?.totalPages || 1)
+const totalPages = computed(() => data.value?.meta?.totalPages || 1);
 
 const filteredTodos = computed(() => {
   return (data.value?.data || []).filter((todo: Todo) => {
-    const matchesSearch = todo.title.toLowerCase().includes(search.value.toLowerCase())
+    const matchesSearch = todo.title
+      .toLowerCase()
+      .includes(search.value.toLowerCase());
     const matchesFilter =
-      filter.value === 'all' ||
-      (filter.value === 'complete' && todo.completed) ||
-      (filter.value === 'incomplete' && !todo.completed)
-    return matchesSearch && matchesFilter
-  })
-})
+      filter.value === "all" ||
+      (filter.value === "complete" && todo.completed) ||
+      (filter.value === "incomplete" && !todo.completed);
+    return matchesSearch && matchesFilter;
+  });
+});
 
 const createMutation = useMutation({
   mutationFn: todoAPI.createTodo,
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ['todos'] })
-    isCreateModalOpen.value = false
-    form.value = { title: '', description: '', priority: 'MEDIUM', completed: false }
+    queryClient.invalidateQueries({ queryKey: ["todos"] });
+    isCreateModalOpen.value = false;
+    form.value = { title: "", description: "", priority: "MEDIUM", completed: false };
   },
-})
+});
 
 const updateMutation = useMutation({
-  mutationFn: ({ id, data }: { id: string; data: any }) => todoAPI.updateTodo(id, data),
+  mutationFn: ({ id, data }: { id: string; data: any }) =>
+    todoAPI.updateTodo(id, data),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ['todos'] })
-    isEditModalOpen.value = false
-    selectedTodo.value = null
+    queryClient.invalidateQueries({ queryKey: ["todos"] });
+    isEditModalOpen.value = false;
+    selectedTodo.value = null;
   },
-})
+});
 
 const deleteMutation = useMutation({
   mutationFn: todoAPI.deleteTodo,
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ['todos'] })
-    isDeleteModalOpen.value = false
-    selectedTodo.value = null
+    queryClient.invalidateQueries({ queryKey: ["todos"] });
+    isDeleteModalOpen.value = false;
+    selectedTodo.value = null;
   },
-})
+});
 
 function openEditModal(todo: Todo) {
-  selectedTodo.value = todo
+  selectedTodo.value = todo;
   form.value = {
     title: todo.title,
-    description: todo.description || '',
-    priority: todo.priority || 'MEDIUM',
+    description: todo.description || "",
+    priority: todo.priority || "MEDIUM",
     completed: todo.completed,
-  }
-  isEditModalOpen.value = true
+  };
+  isEditModalOpen.value = true;
 }
 
 function openDeleteModal(todo: Todo) {
-  selectedTodo.value = todo
-  isDeleteModalOpen.value = true
+  selectedTodo.value = todo;
+  isDeleteModalOpen.value = true;
 }
 
 function handleCreate() {
-  if (!form.value.title) return
-  createMutation.mutate(form.value)
+  if (!form.value.title) return;
+  createMutation.mutate(form.value);
 }
 
 function handleUpdate() {
-  if (!selectedTodo.value) return
-  updateMutation.mutate({ id: selectedTodo.value.id, data: form.value })
+  if (!selectedTodo.value) return;
+  updateMutation.mutate({ id: selectedTodo.value.id, data: form.value });
 }
 
 function handleDelete() {
-  if (!selectedTodo.value) return
-  deleteMutation.mutate(selectedTodo.value.id)
+  if (!selectedTodo.value) return;
+  deleteMutation.mutate(selectedTodo.value.id);
 }
 
 function handleLogout() {
-  auth.logout()
-  router.push('/login')
+  auth.logout();
+  router.push("/login");
 }
 </script>
